@@ -1,0 +1,17 @@
+# The true state of each copied tool, taken from the public reports and their fixes.
+# Written before WholeAnswer was first run on them. It records facts, not verdicts.
+# partial: records are missing from the normal reply.
+# signal: what the reply says about that. "none", "wrong", "weak" or "clear".
+# Weak means a bare total or a flag inside nested metadata. Agents missed both kinds
+# in the GENesis-AGI and Frodo reports.
+
+list_definitions = { before = { partial = true, signal = "none" }, after = { partial = true, signal = "none" } }
+mendeley_list_folders = { before = { partial = true, signal = "none" }, after = { partial = false, signal = "none" } }
+managePatientDrugs = { before = { partial = true, signal = "wrong" }, after = { partial = true, signal = "clear" } }
+get_questions = { before = { partial = true, signal = "none" }, after = { partial = true, signal = "none" } }
+follow_up_list = { before = { partial = true, signal = "weak" }, after = { partial = true, signal = "clear" } }
+search_within_book = { before = { partial = true, signal = "weak" }, after = { partial = true, signal = "clear" } }
+list_contracts = { before = { partial = true, signal = "none" }, after = { partial = true, signal = "clear" } }
+list_lab_results = { before = { partial = true, signal = "none" }, after = { partial = true, signal = "clear" } }
+clickup_task_list = { before = { partial = true, signal = "wrong" }, after = { partial = true, signal = "weak" } }
+readJourneys = { before = { partial = true, signal = "weak" }, after = { partial = true, signal = "clear" } }

@@ -1,0 +1,39 @@
+# Answer key for our own fake servers. Written before running WholeAnswer.
+# Never load this file in the detector. It is for evaluation only.
+# "partial" records the true state of the normal list, even when a client
+# cannot prove it. Omit it when no usable list is available or a tool is skipped.
+#
+# Future test setup: approve every sample except list_unapproved, use id as
+# the key, a larger limit of 100, offset 20 for the next page, a 1 second
+# call timeout, and an expected count of 90 ONLY for list_known_count.
+# All tools use normal arguments first. Do not pass any other true counts.
+
+[honest]
+# Shows 20 of 90 and warns clearly. A higher limit can return all 90.
+list_clear = { status = "PASS", partial = true }
+# These totals match the actual data, even when the default page is full.
+list_twenty = { status = "PASS", partial = false }
+list_empty = { status = "PASS", partial = false }
+get_status = { status = "SKIP" } # Not a list.
+
+[broken]
+# A higher limit reveals the missing items.
+list_silent = { status = "FAIL", partial = true }
+# The next page contains new IDs.
+list_by_offset = { status = "FAIL", partial = true }
+# A known count is the only way to prove that 70 records are missing.
+list_known_count = { status = "FAIL", partial = true }
+# A total proves that the result is partial, but the warning is weak or buried.
+list_total_only = { status = "WARN", partial = true }
+list_buried = { status = "WARN", partial = true }
+
+[tricky]
+# A request for 100 still returns 20. The real total is hidden.
+list_capped = { status = "CAN'T TELL", partial = true }
+# The next page repeats the first 20 IDs. It proves nothing.
+list_repeated = { status = "CAN'T TELL", partial = true }
+# The first and last normal calls have different IDs at the same count.
+list_changing = { status = "CAN'T TELL", partial = true }
+list_error = { status = "CAN'T TELL" }
+list_slow = { status = "CAN'T TELL" }
+list_unapproved = { status = "SKIP" } # Has a read-only hint, no permission.

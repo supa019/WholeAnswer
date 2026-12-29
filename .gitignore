@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Keep secrets, generated reports and personal notes out of Git.
+.env
+.env.*
+/reports/
+/private/
+/INTERVIEW*.md
+
+# Large originals. The site uses the small versions in docs/.
+/WholeAnswer_*.png

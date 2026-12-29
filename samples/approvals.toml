@@ -1,0 +1,30 @@
+# Inputs for our own four fake servers only. No answers or expected verdicts.
+# Only list_known_count gets an external count.
+[honest]
+list_clear = { approved = true, limit_arg = "limit" }
+list_twenty = { approved = true, limit_arg = "limit" }
+list_empty = { approved = true }
+get_status = { approved = true }
+
+[broken]
+list_silent = { approved = true, limit_arg = "limit" }
+list_by_offset = { approved = true, offset_arg = "offset" }
+list_known_count = { approved = true, expected_count = 90 }
+list_total_only = { approved = true }
+list_buried = { approved = true }
+
+[tricky]
+list_capped = { approved = true, limit_arg = "limit" }
+list_repeated = { approved = true, offset_arg = "offset" }
+list_changing = { approved = true, limit_arg = "limit" }
+list_error = { approved = true }
+list_slow = { approved = true }
+list_unapproved = { approved = false }
+
+[messy]
+list_wrong_total = { approved = true, limit_arg = "limit" }
+list_own_total = { approved = true }
+list_camel_total = { approved = true, limit_arg = "limit" }
+list_strict_limit = { approved = true, limit_arg = "limit" }
+list_zero_pages = { approved = true, page_arg = "page" }
+list_text_notice = { approved = true, limit_arg = "limit" }

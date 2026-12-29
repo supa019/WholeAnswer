@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e292e">
+  <title>WholeAnswer: catch MCP tools that leave records out</title>
+  <meta name="description" content="A free Python command-line tool that tests MCP servers for silently incomplete lists. It compares record IDs, needs no AI model and runs on your computer.">
+  <link rel="canonical" href="https://supa019.github.io/WholeAnswer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WholeAnswer: catch MCP tools that leave records out">
+  <meta property="og:description" content="20 records shown. Where are the other 70? Test your MCP server before an AI agent trusts it.">
+  <meta property="og:url" content="https://supa019.github.io/WholeAnswer/">
+  <meta property="og:image" content="https://supa019.github.io/WholeAnswer/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WholeAnswer logo above the words: 20 records shown. Where are the other 70?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg">
+  <style>
+  :root {--ink:#0e292e;--teal:#006a5f;--mint:#74e2b2;--paper:#f3f8f6;--line:#cadcd7;--soft:#40595f}
+  * {box-sizing:border-box}
+  html {scroll-behavior:smooth}
+  body {margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
+  .wrap {width:min(1080px,89%);margin:auto}
+  a {color:var(--teal);text-underline-offset:4px;font-weight:650}
+  a:focus-visible,summary:focus-visible,pre:focus-visible {outline:3px solid #e6842c;outline-offset:4px}
+  .skip {position:absolute;left:-999px}
+  .skip:focus {left:12px;top:12px;background:white;padding:8px 14px;z-index:1}
+  .night {background:var(--ink);color:white}
+  header,nav,.brand,.actions,footer,figcaption,.key {display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
+  header,footer,figcaption,.key {justify-content:space-between}
+  header {padding:20px 0}
+  .brand {gap:14px}
+  .brand img {display:block}
+  nav a {font-size:15px;color:#d5ece5;text-decoration:none}
+  nav a:hover {text-decoration:underline}
+  .hero {display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:center;padding:64px 0 84px}
+  h1,h2,h3,p {margin:0}
+  h1,h2 {letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+  h1 {font-size:clamp(37px,5vw,62px)}
+  h1 span {color:var(--mint)}
+  h2 {font-size:clamp(29px,3.6vw,40px);margin-bottom:18px}
+  h3 {font-size:19px;margin-bottom:6px}
+  .hero p {color:#cfe2de;font-size:19px;max-width:31em;margin:22px 0 30px}
+  .button {display:inline-block;text-decoration:none;padding:12px 20px;border-radius:6px;background:var(--mint);color:var(--ink)}
+  .button:hover {background:white}
+  .plain {background:none;color:white;box-shadow:inset 0 0 0 1px #7fb3a7}
+  .plain:hover {color:var(--ink)}
+  figure {margin:0;padding:26px;border-radius:10px;background:#0a2025;border:1px solid #2c555a}
+  figcaption,.key {font-size:15px;color:#c3dcd7}
+  figcaption b {font:16px Consolas,monospace;color:white}
+  .records {display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:20px 0}
+  .records i {aspect-ratio:1;background:#2f565c;border-radius:2px}
+  .records i:nth-child(-n+20) {background:var(--mint)}
+  .key span:before {content:"";display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--mint);margin-right:8px}
+  .key span+span:before {background:#2f565c}
+  section {padding:64px 0;border-bottom:1px solid var(--line)}
+  section p {color:var(--soft);max-width:68ch}
+  .three,.two {display:grid;gap:32px 5%;margin-top:28px}
+  .three {grid-template-columns:repeat(3,1fr)}
+  .two {grid-template-columns:repeat(2,1fr)}
+  .two p+p {margin-top:12px}
+  dl {margin:28px 0 0;border-top:1px solid var(--line)}
+  dl div {display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  dt {font:700 15px/1.7 Consolas,monospace}
+  dd {margin:0;color:var(--soft)}
+  .pass {color:#086550}.warn {color:#885306}.fail {color:#ab3029}.unsure {color:#335d9c}.none {color:#50626a}
+  pre {margin:24px 0;padding:20px 22px;overflow-x:auto;border-radius:8px;background:var(--ink);color:#e2f3ee;font:15px/1.75 Consolas,monospace}
+  code {font-family:Consolas,monospace}
+  table {border-collapse:collapse;width:100%;margin:26px 0}
+  .scroll {overflow-x:auto}
+  th,td {text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  details {border-top:1px solid var(--line);padding:16px 0}
+  summary {font-weight:650;cursor:pointer}
+  details p {margin-top:10px}
+  footer {padding:30px 0;font-size:15px;color:var(--soft)}
+  video {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:var(--ink);margin-top:28px}
+  .shots img {display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+  .shots p {margin-top:10px;font-size:16px}
+  .chart {display:block;width:100%;height:auto;border-radius:10px;margin:24px 0}
+  @media(max-width:850px) {
+    .hero,.three,.two {grid-template-columns:1fr}
+    .hero {gap:40px;padding:36px 0 52px}
+    .hero p {font-size:18px}
+    figure {padding:18px}
+    nav {gap:10px 15px}
+    nav a:first-child {display:none}
+    section {padding:46px 0}
+    dl div {grid-template-columns:1fr;gap:2px}
+  }
+  @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="night">
+  <header class="wrap">
+    <div class="brand"><img src="mark.svg" width="46" height="46" alt=""><img src="name-light.png" width="185" height="38" alt="WholeAnswer"></div>
+    <nav aria-label="Main"><a href="#video">Video</a><a href="#method">How it works</a><a href="#start">Get started</a><a href="#results">Results</a><a href="https://github.com/supa019/WholeAnswer">GitHub</a></nav>
+  </header>
+  <div class="wrap hero">
+    <div>
+      <h1>20 records shown.<br><span>Where are the other&nbsp;70?</span></h1>
+      <p>AI agents get data from MCP servers. Some tools stop at the first page and don't say so, and the agent believes it has everything. WholeAnswer finds those tools before your agent relies on them.</p>
+      <div class="actions"><a class="button" href="demo.html">See a failure and its fix</a><a class="button plain" href="sample.html">Read a full report</a></div>
+    </div>
+    <figure>
+      <figcaption><b>list_records</b> Invented data</figcaption>
+      <div class="records" role="img" aria-label="90 squares. The first 20 are highlighted as returned. The other 70 were found by asking for more."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="key"><span>20 returned</span><span>70 left out</span></div>
+    </figure>
+  </div>
+</div>
+<main class="wrap" id="main">
+  <section id="video">
+    <h2>See it in 30 seconds</h2>
+    <p>An agent gives a wrong answer, WholeAnswer finds out why, and one small fix solves it.</p>
+    <video controls playsinline preload="none" poster="images/poster.png" src="demo.mp4" aria-label="Demo video without sound. A tool returns 20 of 90 records without a warning and fails. After a warning is added, the same check passes."></video>
+    <p><small>No sound. The conversation is an illustration. The results come from the included demo, with invented records.</small></p>
+  </section>
+  <section id="method">
+    <h2>It asks again and compares the IDs</h2>
+    <p>No AI model is involved. WholeAnswer calls a tool you approved up to five times and explains its verdict.</p>
+    <div class="three">
+      <div><h3>Ask normally</h3><p>The first reply has 20 records and no warning. That alone proves nothing, because 20 could be all there is.</p></div>
+      <div><h3>Ask for more</h3><p>A higher limit or the next page brings 70 record IDs that were missing from the first reply.</p></div>
+      <div><h3>Repeat the first request</h3><p>The same 20 come back, so the data did not change during the check. The gap is real.</p></div>
+    </div>
+    <dl>
+      <div><dt class="pass">PASS</dt><dd>A check found nothing missing, or the tool clearly said its list was partial.</dd></div>
+      <div><dt class="warn">WARN</dt><dd>Records are missing and the clue is easy to overlook, such as a total with no warning.</dd></div>
+      <div><dt class="fail">FAIL</dt><dd>Records are missing and the reply doesn't say so, or wrongly claims to be complete.</dd></div>
+      <div><dt class="unsure">CAN'T TELL</dt><dd>The evidence is missing or contradictory. Uncertainty never becomes a pass.</dd></div>
+      <div><dt class="none">SKIP</dt><dd>You haven't approved the tool, or it doesn't return a list.</dd></div>
+    </dl>
+  </section>
+  <section id="look">
+    <h2>What you get</h2>
+    <div class="two shots">
+      <div><img loading="lazy" width="1600" height="1000" src="images/terminal.png" alt="Terminal showing a FAIL verdict with 70 missing records and a suggested fix"><p>A clear verdict and a suggested fix in the terminal.</p></div>
+      <div><img loading="lazy" width="1600" height="1000" src="images/report.png" alt="HTML report with counts for each verdict and evidence for a failed tool"><p>One HTML report to open or share, plus JSON.</p></div>
+      <div><img loading="lazy" width="1600" height="1000" src="images/fix.png" alt="Demo report comparing a tool before and after its fix"><p>A before and after view that shows a fix worked.</p></div>
+      <div><img loading="lazy" width="1600" height="1000" src="images/config.png" alt="Config file with one approved tool and one switched off"><p>A config where every tool starts switched off.</p></div>
+    </div>
+  </section>
+  <section id="start">
+    <h2>Try it on the included sample server</h2>
+    <p>You need Python 3.12 or newer and a copy of the project. In a virtual environment, run these from the project folder.</p>
+<pre tabindex="0" aria-label="Commands"><code>python -m pip install -r requirements-dev.txt
+python -m samples.demo
+wholeanswer discover -- python -m samples.broken</code></pre>
+    <p>The last command lists the server's tools without calling any of them and writes a config with every tool switched off. The <a href="https://github.com/supa019/WholeAnswer#check-a-server">README</a> shows how to approve a tool and test your own server.</p>
+  </section>
+  <section id="results">
+    <h2>What we measured, and what we missed</h2>
+    <p>All of these are small servers we wrote, with invented records. They show how the rules behave, not how accurate WholeAnswer is on every server.</p>
+    <img class="chart" loading="lazy" width="1600" height="730" src="images/benchmark.png" alt="Ten rebuilt bugs. Basic settings caught 5, a cross-check caught 7 and the true count caught 10.">
+    <h3>Ten public bugs, rebuilt as local copies</h3>
+    <p>With limit and paging settings only, WholeAnswer caught 5 of 10, was unsure about 4 and wrongly passed 1. Adding a cross-check, which repeats the request with a filter, raised that to 7. With the true record count supplied, it caught all 10. That last result came after we fixed three faults the first run exposed. On the ten fixed versions it raised one false alarm. <a href="https://github.com/supa019/WholeAnswer/blob/main/EVALUATION.md#public-bugs">See every case and its source</a>.</p>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Sample tools</th><th scope="col">Hidden gaps flagged</th><th scope="col">Left uncertain</th><th scope="col">Wrong passes</th></tr></thead>
+      <tbody>
+        <tr><td>15 written before the detector</td><td>5 of 8</td><td>3</td><td>0</td></tr>
+        <tr><td>6 added after a code review</td><td>4 of 5</td><td>1</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <div class="two">
+      <div><h3>Two real servers</h3><p>With version 0.1.0 and invented data, both Memory 2.2.4 tools passed. Both Filesystem 2.6.0 tools got CAN'T TELL because they return plain text. A separate check found nothing missing.</p></div>
+      <div><h3>What it can't catch</h3><p>A server that always caps its list and always reports the capped number as the total looks complete. Only a count you know from somewhere else can expose it.</p></div>
+    </div>
+  </section>
+  <section id="questions">
+    <h2>Questions</h2>
+    <details><summary>Does my data leave my computer?</summary><p>WholeAnswer sends nothing anywhere except to the server you test. Reports hold tool names, counts and evidence, never records or IDs. The server itself may use the network.</p></details>
+    <details><summary>Will it run tools I didn't choose?</summary><p>No. Every tool starts switched off. A server's own "read-only" label never counts as your approval.</p></details>
+    <details><summary>Why can a partial list pass?</summary><p>Returning one page at a time is good design. The problem is hiding it. A clear warning lets the agent ask for the rest.</p></details>
+    <details><summary>Can I use it in automated checks?</summary><p>Yes. A FAIL gives exit code 1. With <code>--strict</code>, anything short of PASS on an approved tool does too.</p></details>
+  </section>
+</main>
+<footer class="wrap"><span>WholeAnswer 0.4.0, MIT License</span><a href="https://github.com/supa019/WholeAnswer">Source code on GitHub</a></footer>
+</body>
+</html>

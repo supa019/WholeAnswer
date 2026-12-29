@@ -1,0 +1,76 @@
+# Ten public bug reports, and the settings a careful user would choose for each tool.
+# Rule: use the inputs named in the report, otherwise the defaults, and set every
+# limit or paging input that the tool declares. No answers belong in this file.
+# "records" is the true count. It is only used in the known-count run.
+# "cross_check" is a real filter on the tool. It is only used in the cross-check run.
+# Mendeley and Lumenqraph have no filter. The rest were already caught without one.
+
+[list_definitions]
+project = "Yuzu"
+source = "https://github.com/DevNullLtd/Yuzu/issues/2951"
+fix = "released"
+before = { records = 246, cross_check = { type = "action" } }
+after = { records = 272, items_key = "definitions", limit_arg = "limit", larger_limit = 1000, cross_check = { type = "action" } }
+
+[mendeley_list_folders]
+project = "Mendeley MCP"
+source = "https://github.com/pallaprolus/mendeley-mcp/issues/13"
+fix = "released"
+before = { records = 28 }
+after = { records = 28 }
+
+[managePatientDrugs]
+project = "CharmHealth"
+source = "https://github.com/CharmHealth/charm-mcp-server/pull/46"
+fix = "merged"
+before = { records = 51, items_key = "medications", id_key = "patient_medication_id", limit_arg = "limit", cross_check = { status_filter = "inactive" } }
+after = { records = 51, items_key = "medications", id_key = "patient_medication_id", limit_arg = "per_page", page_arg = "page" }
+
+[get_questions]
+project = "Apache Answer"
+source = "https://github.com/apache/answer/issues/1676"
+fix = "released"
+before = { records = 12, id_key = "question_id", cross_check = { tag = "billing" } }
+after = { records = 12, id_key = "question_id", limit_arg = "page_size", larger_limit = 50, page_arg = "page", cross_check = { tag = "billing" } }
+
+[follow_up_list]
+project = "GENesis-AGI"
+source = "https://github.com/WingedGuardian/GENesis-AGI/issues/1591"
+fix = "proposed"
+before = { records = 241, items_key = "follow_ups", limit_arg = "limit", arguments = { limit = 30 } }
+after = { records = 241, items_key = "follow_ups", limit_arg = "limit", arguments = { limit = 30 } }
+
+[search_within_book]
+project = "Source Library"
+source = "https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/issues/7624"
+fix = "merged"
+before = { records = 382, items_key = "results", id_key = "page", arguments = { query = "x" } }
+after = { records = 382, items_key = "results", id_key = "page", offset_arg = "offset", arguments = { query = "x" } }
+
+[list_contracts]
+project = "Lumenqraph"
+source = "https://github.com/Lumen-Scribe/Lumenqraph/issues/1094"
+fix = "proposed"
+before = { records = 250, items_key = "contracts", id_key = "contract_id" }
+after = { records = 250, items_key = "contracts", id_key = "contract_id", cursor_arg = "cursor" }
+
+[list_lab_results]
+project = "MediKeep"
+source = "https://github.com/SnowRoot/MediKeep/pull/7"
+fix = "merged"
+before = { records = 120, items_key = "items", limit_arg = "limit", offset_arg = "skip" }
+after = { records = 120, items_key = "items", limit_arg = "limit", offset_arg = "skip" }
+
+[clickup_task_list]
+project = "ClickUp CLI"
+source = "https://github.com/nicholasbester/clickup-cli/issues/173"
+fix = "merged"
+before = { records = 3, items_key = "items", limit_arg = "limit", page_arg = "page", arguments = { limit = 1 } }
+after = { records = 3, items_key = "items", limit_arg = "limit", page_arg = "page", arguments = { limit = 1 } }
+
+[readJourneys]
+project = "Frodo"
+source = "https://github.com/rockcarver/frodo-cli/issues/1373"
+fix = "released"
+before = { records = 195, items_key = "data", id_key = "_id", limit_arg = "pageSize", larger_limit = 500, offset_arg = "pageOffset" }
+after = { records = 195, items_key = "data", id_key = "_id", limit_arg = "pageSize", larger_limit = 500, offset_arg = "pageOffset" }

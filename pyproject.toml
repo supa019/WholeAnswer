@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wholeanswer"
+version = "0.4.0"
+description = "Check MCP tools for silently incomplete lists."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "supa019" }]
+keywords = ["mcp", "model-context-protocol", "ai-agents", "testing", "pagination"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+requires-python = ">=3.12"
+dependencies = ["mcp>=2.4.1,<3", "httpx2>=2.10,<3"]
+
+[project.urls]
+Homepage = "https://supa019.github.io/WholeAnswer/"
+Source = "https://github.com/supa019/WholeAnswer"
+Issues = "https://github.com/supa019/WholeAnswer/issues"
+
+[project.scripts]
+wholeanswer = "wholeanswer.cli:main"
+
+[tool.setuptools]
+packages = ["wholeanswer"]
+
+[tool.setuptools.package-data]
+wholeanswer = ["report.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

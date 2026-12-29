@@ -1,0 +1,18 @@
+# Added in version 0.2.0 after a code review found these cases.
+# The detector was fixed first, so matching this key is a regression check.
+# It is weaker evidence than expected.toml, which came before the detector.
+# "partial" records the true state of the normal list, as in that file.
+
+[messy]
+# The total says 20, but a higher limit returns 90.
+list_wrong_total = { status = "FAIL", partial = true }
+# The same wrong total with no other evidence. A client cannot prove the gap.
+list_own_total = { status = "CAN'T TELL", partial = true }
+# totalCount is a total, so the gap has a weak clue.
+list_camel_total = { status = "WARN", partial = true }
+# The higher limit fails, but the first total already proves the gap.
+list_strict_limit = { status = "WARN", partial = true }
+# The next page is 1 because the tool's schema starts at 0.
+list_zero_pages = { status = "FAIL", partial = true }
+# The warning is visible text beside the structured data.
+list_text_notice = { status = "PASS", partial = true }
