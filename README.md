@@ -20,6 +20,7 @@
 </p>
 
 <p align="center">
+  <a href="https://supa019.github.io/WholeAnswer/"><b>Website</b></a> ·
   <a href="#get-wholeanswer"><b>Get WholeAnswer</b></a> ·
   <a href="#is-it-for-you">Is it for you?</a> ·
   <a href="#check-a-server">Check a server</a> ·
@@ -367,7 +368,7 @@ samples and two official JavaScript servers.
 
 ## Status
 
-Version 0.4.0 is an early release, tested with Python 3.12 on Windows. Reports are welcome.
+Version 0.4.0 is an early release, tested with Python 3.12 on Windows and Linux. Reports are welcome.
 
 ## Help and development
 
