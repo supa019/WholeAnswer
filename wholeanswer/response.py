@@ -64,9 +64,13 @@ def payload(reply: CallToolResult):
         raise Unclear("The tool reported an error.")
     if reply.structured_content is not None:
         value = reply.structured_content
-        # Python tools that return json.dumps(...) arrive as {"result": "<JSON text>"}.
+        # The Python SDK can wrap a whole reply as {"result": reply}, or as
+        # {"result": "<JSON text>"} when the tool returns json.dumps(...).
         if isinstance(value, dict) and value.keys() == {"result"}:
-            inner = decode(value["result"]) if isinstance(value["result"], str) else None
+            inner = value["result"]
+            if isinstance(inner, dict):
+                return inner
+            inner = decode(inner) if isinstance(inner, str) else None
             if isinstance(inner, (dict, list)):
                 return inner
         return value

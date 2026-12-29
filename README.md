@@ -368,7 +368,7 @@ samples and two official JavaScript servers.
 
 ## Status
 
-Version 0.4.0 is an early release, tested with Python 3.12 on Windows and Linux. Reports are welcome.
+Version 0.4.1 is an early release, tested with Python 3.12 on Windows and Linux. Reports are welcome.
 
 ## Help and development
 

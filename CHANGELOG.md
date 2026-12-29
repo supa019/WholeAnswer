@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Lists that a Python server wraps as `{"result": {...}}` are now checked. They used to be skipped.
+
 ## 0.4.0
 
 - Added `cross_check`, a filtered request that can prove a list is incomplete when a tool

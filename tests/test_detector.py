@@ -403,7 +403,18 @@ async def test_json_text_wrapped_by_the_python_sdk_is_read():
     assert (await check(normal, normal, expected_count=2)).status == "PASS"
 
 
-@pytest.mark.parametrize("value", ["plain text", "42", 7, None])
+async def test_a_reply_wrapped_by_the_python_sdk_is_read():
+    # Sugar 3.11.4 sends its task list this way.
+    normal = {"result": {"success": True, "tasks": [{"id": 1}], "count": 1}}
+    more = {"result": {"success": True, "tasks": [{"id": 1}, {"id": 2}], "count": 2}}
+    result = await check(normal, more, normal, limit_arg="limit")
+    assert result.status == "FAIL"
+    normal["result"]["truncated"] = True
+    result = await check(normal, more, normal, limit_arg="limit")
+    assert result.status == "PASS"
+
+
+@pytest.mark.parametrize("value", ["plain text", "42", 7, None, {"status": "ready"}])
 async def test_a_wrapped_value_that_is_not_a_list_is_skipped(value):
     assert (await check({"result": value})).status == "SKIP"
 
