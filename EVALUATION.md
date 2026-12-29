@@ -146,6 +146,9 @@ two projects that do this, using invented records and temporary copies on 29 Dec
   CAN'T TELL, and only a known count exposed the gap.
 - **The fixes are suggestions.** They worked in our tests, but on 29 December 2026 no maintainer had replied. We ran
   each project's related tests, not its full test suite.
+- **Another developer used one.** They opened a [pull request for AI Team OS](https://github.com/CronusL-1141/AI-company/pull/16)
+  based on our suggested fix. We tested commit `8a0ca2d5`: limits 20, 24 and 25 returned 0, 4 and 5 decisions before it
+  and 5 each time with it. WholeAnswer changed from FAIL to PASS. It was not merged on 29 December 2026.
 - We chose projects whose code looked wrong, so this can't show how common the problem is.
 
 ### Two official servers

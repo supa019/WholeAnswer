@@ -267,8 +267,11 @@ the tool cut the list first and filtered it afterwards, so older matches disappe
 | [AI Team OS](https://github.com/CronusL-1141/AI-company) 1.19.0 | One team's decisions | 0 | 5 | [#15](https://github.com/CronusL-1141/AI-company/issues/15) |
 
 We found them by reading the code, and WholeAnswer confirmed both. The records were invented and nothing was
-deleted: they were only missing from the answer. Each report includes a suggested fix and a test. On
-29 December 2026 both were open and waiting for the maintainers.
+deleted: they were only missing from the answer. Each report includes a suggested fix and a test.
+
+**Follow-up:** another developer opened a [pull request for AI Team OS](https://github.com/CronusL-1141/AI-company/pull/16)
+using the fix we suggested. We tested it, and the tool returned all 5 decisions. On 29 December 2026 the pull request
+and both reports were open and waiting for the maintainers.
 
 ### Ten public bugs, rebuilt
 
