@@ -300,23 +300,20 @@ because they return plain text. A separate check found nothing missing in either
 
 ## Compared with other tools
 
-Other good MCP testing tools exist, and most do far more than this one. This is what each one's own README says,
-read on **28 December 2026**. "–" means we did not find it mentioned there, not that it is missing.
+WholeAnswer does one job: **it finds records that a list tool left out without saying so.** It works well next to
+these tools, which do other jobs:
 
-| | WholeAnswer | [Inspector][in] | [Conformance][co] | [MCPJam][mj] | [Master Tester][mt] | [Testbench][tb] |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Main job** | Find hidden gaps in lists | Explore and call tools | Check the protocol | Debug and evaluate | Debug, lint and smoke test | Contract tests |
-| **Compares record IDs to find missing ones** | ✅ | – | – | – | – | – |
-| **Checks if a cut list says so** | ✅ | – | – | – | – | – |
-| **Flags list tools with no limit or paging** | ❌ | – | – | – | ✅ | – |
-| **Checks protocol rules** | ❌ | – | ✅ | ✅ | ✅ | ✅ |
-| **Checks tool descriptions** | ❌ | – | – | – | ✅ | ✅ |
-| **Tests with AI models** | ❌ | – | – | ✅ | ✅ | – |
-| **Finds breaking changes** | ❌ | – | – | – | ✅ | ✅ |
-| **Visual interface** | Report only | ✅ | – | ✅ | ✅ | – |
+| You want to | Use |
+| --- | --- |
+| **Find records missing from a list** | **WholeAnswer** |
+| Explore a server and call its tools by hand | [MCP Inspector][in] |
+| Check that a server follows the MCP protocol | [MCP Conformance][co] |
+| Debug a server and test it with AI models | [MCPJam][mj] |
+| Check tool descriptions and find lists with no limit | [Master Tester][mt] |
+| Catch breaking changes between versions | [Testbench][tb] |
 
-<sub>WholeAnswer is not affiliated with these projects. Is something wrong or out of date? Please open an issue
-and it will be corrected.</sub>
+<sub>Based on each project's README on 28 December 2026. None of the five mentioned comparing record IDs to find
+missing ones. WholeAnswer is not affiliated with them. If something is wrong, please open an issue.</sub>
 
 [in]: https://github.com/modelcontextprotocol/inspector
 [co]: https://github.com/modelcontextprotocol/conformance
