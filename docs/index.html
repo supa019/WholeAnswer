@@ -78,6 +78,7 @@
   video {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:var(--ink);margin-top:28px}
   .shots img {display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
   .shots p {margin-top:10px;font-size:16px}
+  .gap {margin-bottom:44px}
   .chart {display:block;width:100%;height:auto;border-radius:10px;margin:24px 0}
   @media(max-width:850px) {
     .hero,.three,.two {grid-template-columns:1fr}
@@ -154,10 +155,19 @@ wholeanswer discover -- python -m samples.broken</code></pre>
   </section>
   <section id="results">
     <h2>What we measured, and what we missed</h2>
-    <p>All of these are small servers we wrote, with invented records. They show how the rules behave, not how accurate WholeAnswer is on every server.</p>
-    <img class="chart" loading="lazy" width="1600" height="730" src="images/benchmark.png" alt="Ten rebuilt bugs. Basic settings caught 5, a cross-check caught 7 and the true count caught 10.">
+    <h3>Two real bugs, reported with tested fixes</h3>
+    <p>We found, reproduced and reported missing-results bugs in two open-source MCP projects. Both tools cut the list first and filtered it afterwards, so older matches disappeared from the answer.</p>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Project</th><th scope="col">We asked for</th><th scope="col">The tool said</th><th scope="col">Really there</th><th scope="col">Report</th></tr></thead>
+      <tbody>
+        <tr><td>Sugar 3.11.4</td><td>Bug-fix tasks</td><td class="fail"><b>0</b></td><td class="pass"><b>5</b></td><td><a href="https://github.com/roboticforce/sugar/issues/215" aria-label="Sugar issue 215">#215</a></td></tr>
+        <tr><td>AI Team OS 1.19.0</td><td>One team's decisions</td><td class="fail"><b>0</b></td><td class="pass"><b>5</b></td><td><a href="https://github.com/CronusL-1141/AI-company/issues/15" aria-label="AI Team OS issue 15">#15</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="gap">We found them by reading the code, and WholeAnswer confirmed both. The records were invented, and nothing was deleted. On 29 December 2026 both reports were open and waiting for the maintainers.</p>
     <h3>Ten public bugs, rebuilt as local copies</h3>
-    <p>With limit and paging settings only, WholeAnswer caught 5 of 10, was unsure about 4 and wrongly passed 1. Adding a cross-check, which repeats the request with a filter, raised that to 7. With the true record count supplied, it caught all 10. That last result came after we fixed three faults the first run exposed. On the ten fixed versions it raised one false alarm. <a href="https://github.com/supa019/WholeAnswer/blob/main/EVALUATION.md#public-bugs">See every case and its source</a>.</p>
+    <img class="chart" loading="lazy" width="1600" height="730" src="images/benchmark.png" alt="Ten rebuilt bugs. Basic settings caught 5, a cross-check caught 7 and the true count caught 10.">
+    <p>These are small servers we wrote, with invented records. They show how the rules behave, not how accurate WholeAnswer is on every server. With limit and paging settings only, WholeAnswer caught 5 of 10, was unsure about 4 and wrongly passed 1. Adding a cross-check, which repeats the request with a filter, raised that to 7. With the true record count supplied, it caught all 10. That last result came after we fixed three faults the first run exposed. On the ten fixed versions it raised one false alarm. <a href="https://github.com/supa019/WholeAnswer/blob/main/EVALUATION.md#public-bugs">See every case and its source</a>.</p>
     <div class="scroll"><table>
       <thead><tr><th scope="col">Sample tools</th><th scope="col">Hidden gaps flagged</th><th scope="col">Left uncertain</th><th scope="col">Wrong passes</th></tr></thead>
       <tbody>
@@ -166,7 +176,7 @@ wholeanswer discover -- python -m samples.broken</code></pre>
       </tbody>
     </table></div>
     <div class="two">
-      <div><h3>Two real servers</h3><p>With version 0.1.0 and invented data, both Memory 2.2.4 tools passed. Both Filesystem 2.6.0 tools got CAN'T TELL because they return plain text. A separate check found nothing missing.</p></div>
+      <div><h3>Two official servers</h3><p>With version 0.1.0 and invented data, both Memory 2.2.4 tools passed. Both Filesystem 2.6.0 tools got CAN'T TELL because they return plain text. A separate check found nothing missing.</p></div>
       <div><h3>What it can't catch</h3><p>A server that always caps its list and always reports the capped number as the total looks complete. Only a count you know from somewhere else can expose it.</p></div>
     </div>
   </section>

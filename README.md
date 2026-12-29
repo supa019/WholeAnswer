@@ -256,6 +256,22 @@ Setup errors exit with 2.
 
 ## Results
 
+### Two real bugs, reported with tested fixes
+
+We found, reproduced and reported missing-results bugs in two open-source MCP projects. Both had the same cause:
+the tool cut the list first and filtered it afterwards, so older matches disappeared.
+
+| Project | We asked for | The tool said | Really there | Report |
+| --- | --- | ---: | ---: | --- |
+| [Sugar](https://github.com/roboticforce/sugar) 3.11.4 | Bug-fix tasks | 0 | 5 | [#215](https://github.com/roboticforce/sugar/issues/215) |
+| [AI Team OS](https://github.com/CronusL-1141/AI-company) 1.19.0 | One team's decisions | 0 | 5 | [#15](https://github.com/CronusL-1141/AI-company/issues/15) |
+
+We found them by reading the code, and WholeAnswer confirmed both. The records were invented and nothing was
+deleted: they were only missing from the answer. Each report includes a suggested fix and a test. On
+29 December 2026 both were open and waiting for the maintainers.
+
+### Ten public bugs, rebuilt
+
 <p align="center">
   <img src="docs/images/benchmark.png" width="100%" alt="Ten rebuilt bugs. Basic settings caught 5, a cross-check caught 7 and the true count caught 10.">
 </p>
@@ -274,7 +290,7 @@ WholeAnswer, which we fixed, so the 10 is not an independent score. On the ten f
 alarm.
 
 <details>
-<summary><b>Our own sample tools, and two real servers</b></summary>
+<summary><b>Our own sample tools, and two official servers</b></summary>
 
 | Sample tools | Hidden gaps flagged | Left uncertain | Wrong passes |
 | --- | ---: | ---: | ---: |
@@ -363,7 +379,7 @@ data, so approve only tools that read.
 <summary><b>Does it work with servers that aren't written in Python?</b></summary>
 
 It should. It talks to the server through MCP, over stdio or local HTTP. So far it has been run on our Python
-samples and two official JavaScript servers.
+samples, two official JavaScript servers and two other open-source Python projects.
 </details>
 
 ## Status

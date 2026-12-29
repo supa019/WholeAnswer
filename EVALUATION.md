@@ -130,6 +130,26 @@ The fixes came after seeing these cases, so the 0.3.0 numbers are a regression c
 
 ## Real servers
 
+### Two confirmed bugs
+
+We read the code of open-source MCP servers and looked for lists that are cut before they are filtered. We tested
+two projects that do this, using invented records and temporary copies on 29 December 2026.
+
+| Project | Test data | Default limit of 20 | Higher limit | Report |
+| --- | --- | --- | --- | --- |
+| [Sugar](https://github.com/roboticforce/sugar) 3.11.4 | 5 bug-fix tasks, then 20 newer tasks of another type | 0 bug fixes | 5 at limit 100 | [#215](https://github.com/roboticforce/sugar/issues/215) |
+| [AI Team OS](https://github.com/CronusL-1141/AI-company) 1.19.0 | 5 decisions for one team, then 20 newer ones for another | 0 decisions, `total: 0` | 5 at limit 25 | [#15](https://github.com/CronusL-1141/AI-company/issues/15) |
+
+- **Reading the code found these bugs.** WholeAnswer 0.4.1 confirmed them with a FAIL.
+- **It needed a change first.** Version 0.4.0 skipped Sugar's list, so 0.4.1 added support for that format.
+- **It can still miss this.** With 120 newer tasks in Sugar, even its highest limit of 100 returned 0. That gave
+  CAN'T TELL, and only a known count exposed the gap.
+- **The fixes are suggestions.** They worked in our tests, but on 29 December 2026 no maintainer had replied. We ran
+  each project's related tests, not its full test suite.
+- We chose projects whose code looked wrong, so this can't show how common the problem is.
+
+### Two official servers
+
 These runs used version 0.1.0 and 90 invented entries per server. They haven't been
 repeated since.
 
@@ -139,7 +159,6 @@ repeated since.
 | [Filesystem 2.6.0](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) | `directory_tree`, `list_directory` | 2 CAN'T TELL, because the list is plain text |
 
 A separate script found all 90 names in each reply, so neither server left anything out.
-WholeAnswer hasn't yet found a silent gap in a server we didn't write.
 
 ## Do the tests notice mistakes?
 
