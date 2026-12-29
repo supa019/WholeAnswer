@@ -5,11 +5,13 @@ import os
 import shutil
 import subprocess
 import sys
+import sysconfig
 import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = Path(sys.executable).with_name("wholeanswer.exe" if sys.platform == "win32" else "wholeanswer")
+# Outside a virtual environment, Windows keeps commands in a separate Scripts folder.
+CLI = Path(sysconfig.get_path("scripts"), "wholeanswer.exe" if sys.platform == "win32" else "wholeanswer")
 
 
 def cli(*args, code=0, cwd=ROOT, env=None):
